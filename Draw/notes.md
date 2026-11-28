@@ -119,3 +119,77 @@ app.exec()
 
 
 ```
+
+
+```py
+import sys
+
+from PySide6.QtWidgets import *
+from PySide6.QtCore import Qt, QLineF
+
+from lightPallet import applyPalette
+
+app = QApplication(sys.argv)
+applyPalette(app)
+
+
+class DrawScene(QGraphicsScene):
+    def __init__(self):
+        super().__init__()
+
+        self._start = None
+        self._temp = None
+        self.tool = ""
+
+    def mousePressEvent(self, e):
+
+        if e.button() == Qt.MouseButton.LeftButton:
+            self._start = e.scenePos()
+
+            e.accept()
+            return
+
+        super().mousePressEvent(e)
+
+    def mouseMoveEvent(self, e):
+        if self._temp is not None:
+
+            e.accept()
+            return
+        super().mouseMoveEvent(e)
+
+    def mouseReleaseEvent(self, e):
+        if self._temp is not None and e.button() == Qt.MouseButton.LeftButton:
+
+            e.accept()
+            return
+        super().mouseReleaseEvent(e)
+
+
+window = QWidget()
+
+
+toolBar = QWidget()
+workSpace = QWidget()
+
+scene = DrawScene()
+view = QGraphicsView(scene)
+
+workSpaceL = QVBoxLayout(workSpace)
+workSpaceL.addWidget(view)
+
+mainL = QVBoxLayout(window)
+mainL.addWidget(toolBar)
+mainL.addWidget(workSpace)
+
+
+# toolBar
+toolBar.setFixedHeight(130)
+
+
+window.setStyleSheet("border:0.5px solid red")
+window.showMaximized()
+app.exec()
+
+```
+
