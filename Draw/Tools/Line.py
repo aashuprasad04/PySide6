@@ -98,7 +98,6 @@ mainL.addWidget(workSpace)
 toolBar.setFixedHeight(130)
 
 lineBtn = QPushButton("Line")
-
 lineBtn.clicked.connect(lambda: setattr(scene, "tool", "line"))
 
 toolBarL = QHBoxLayout(toolBar)
